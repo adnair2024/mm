@@ -29,7 +29,22 @@ You can install directly from GitHub:
 
 ```lua
 {
-  "adnair2024/mm",
+    'adnair2024/mm',
+    dependencies = {
+        'MeanderingProgrammer/render-markdown.nvim',
+    },
+    config = function()
+        local mm = require('mm')
+        
+        -- Initialize render-markdown (optional: it usually auto-sets up)
+        require('render-markdown').setup({})
+        
+        -- Default Toggle: Todo -> In Progress -> Done
+        vim.keymap.set('n', '<leader>mt', mm.toggle_checkbox, { desc = "Toggle Markdown Checkbox State" })
+        
+        -- Optional: Jump straight to Pending/In Progress
+        vim.keymap.set('n', '<leader>mp', mm.set_pending, { desc = "Set Checkbox to Pending [-]" })
+    end
 }
 ```
 
